@@ -1081,6 +1081,11 @@ div.art-ranger.art-power.art-superstill { animation: none; }
 .q-tool-input { flex: 1; min-width: 0; padding: 8px 10px; font: inherit; font-size: 0.85rem; color: var(--white); background: var(--charcoal-2); border: 1px solid var(--mid-gray); border-radius: 6px; }
 .q-tool-change { background: none; border: none; color: var(--mid-gray); font-size: 0.7rem; padding: 6px 0 0; cursor: pointer; text-decoration: underline; }
 .q-tool-err { color: #f2766c; }
+.tools-btn { margin-left: 0; color: var(--light-gray); }
+.tools-overlay { align-items: flex-start; padding-top: 70px; }
+.tools-box { width: 100%; max-width: 440px; max-height: calc(100vh - 100px); overflow-y: auto; }
+.tools-box .q-card { margin-bottom: 8px; }
+.tools-close { width: 100%; }
 a.q-btn { text-decoration: none; display: inline-block; text-align: center; }
 
 /* ---- parking lot link, parked ideas (Tasks tab) ---- */

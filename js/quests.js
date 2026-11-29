@@ -565,7 +565,6 @@ function renderQuest() {
   }
   c.appendChild(renderSessionPanel());
   c.appendChild(renderMissionPanel());
-  c.appendChild(renderToolsCard());
   const extras = renderSavedAndConvos();
   if (extras) c.appendChild(extras);
   if (artActive()) c.appendChild(renderShop());
@@ -816,7 +815,7 @@ function renderActionsCard() {
 
 // ---- motion preference (this device only; follows the phone's "reduce motion" setting by default) ----
 // bump together with CACHE in sw.js on every deploy
-const APP_BUILD = 76;
+const APP_BUILD = 77;
 const MOTION_KEY = 'holform-motion';
 function motionOff() {
   try {
@@ -1291,7 +1290,7 @@ function renderToolsCard() {
       row.appendChild(el('div', { class: 'q-row q-row-tight' }, [
         el('a', { class: 'q-btn q-btn-small', href: link, target: '_blank', rel: 'noopener' }, `Open ${t.name} ↗`),
         el('button', {
-          class: 'q-btn q-btn-small q-btn-ghost', disabled: full ? 'disabled' : null,
+          class: 'q-btn q-btn-small q-btn-ghost', ...(full ? { disabled: 'disabled' } : {}),
           onclick: () => claimTool(kind),
         }, full ? '✓ Done today' : `${t.done} · +${t.xp} XP`),
       ]));
@@ -1299,7 +1298,7 @@ function renderToolsCard() {
         const tenDone = (q.xpAwarded[todayISO()] || {})['tool:tenx'];
         row.appendChild(el('div', { class: 'q-row q-row-tight' }, [
           el('button', {
-            class: 'q-btn q-btn-small q-btn-ghost', disabled: tenDone ? 'disabled' : null,
+            class: 'q-btn q-btn-small q-btn-ghost', ...(tenDone ? { disabled: 'disabled' } : {}),
             onclick: claimTenX,
           }, tenDone ? '✓ 10x hit recorded' : `🎯 A post hit 10x · +${TENX_XP} XP`),
         ]));
@@ -1317,6 +1316,45 @@ function renderToolsCard() {
   wrap.appendChild(el('div', { class: 'q-sub q-dim' }, 'Open a tracker, do your update, come back and tap the check-in. Your links are saved with your data, not in the public code.'));
   return wrap;
 }
+
+// The tools card lives in a pop-up opened from the 🧰 Tools button in the header (next to the sync badge),
+// so it doesn't crowd the Today tab.
+function openToolsPanel() { toolsUI.open = true; toolsUI.err = ''; refreshToolsPanel(true); }
+
+function closeToolsPanel() {
+  toolsUI.open = false;
+  const o = document.getElementById('tools-overlay');
+  if (o) o.remove();
+}
+
+function refreshToolsPanel(force) {
+  if (!toolsUI.open) return;
+  let o = document.getElementById('tools-overlay');
+  // don't rebuild the pop-up while a link is being typed into it
+  const a = document.activeElement;
+  if (o && !force && a && o.contains(a) && /^(INPUT|TEXTAREA)$/.test(a.tagName)) return;
+  if (!o) {
+    o = el('div', { id: 'tools-overlay', class: 'sync-overlay tools-overlay' });
+    o.addEventListener('click', (e) => { if (e.target === o) closeToolsPanel(); });
+    document.body.appendChild(o);
+  }
+  const old = o.firstChild ? o.firstChild.scrollTop : 0;
+  o.innerHTML = '';
+  const box = el('div', { class: 'tools-box' }, [
+    renderToolsCard(),
+    el('button', { class: 'q-btn q-btn-ghost tools-close', onclick: closeToolsPanel }, 'Close'),
+  ]);
+  o.appendChild(box);
+  box.scrollTop = old;
+}
+
+(function installToolsButton() {
+  const actions = document.querySelector('.header-actions');
+  if (!actions || document.getElementById('tools-btn')) return;
+  const b = el('button', { id: 'tools-btn', class: 'sync-badge tools-btn', title: 'Lead Tracker and Post Log', onclick: openToolsPanel }, '🧰 Tools');
+  actions.insertBefore(b, actions.firstChild);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && toolsUI.open) closeToolsPanel(); });
+})();
 
 function calUrl(title, details, timeStr, bydays, durMin, hash) {
   const dayIdx = { SU: 0, MO: 1, TU: 2, WE: 3, TH: 4, FR: 5, SA: 6 };

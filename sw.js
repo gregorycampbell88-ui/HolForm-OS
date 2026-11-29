@@ -1,4 +1,4 @@
-const CACHE = 'holform-os-v76';
+const CACHE = 'holform-os-v77';
 const ASSETS = [
   './',
   './index.html',

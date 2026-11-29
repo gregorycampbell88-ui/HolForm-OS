@@ -268,6 +268,7 @@ function render() {
   document.getElementById('view-trends').classList.toggle('hidden', state.activeTab !== 'trends');
   document.getElementById('view-quest').classList.toggle('hidden', state.activeTab !== 'quest');
   if (window.Quest) qUpdateActiveBar();
+  if (typeof refreshToolsPanel === 'function') refreshToolsPanel();
   document.getElementById('view-dashboard').classList.toggle('hidden', state.activeTab !== 'dashboard');
 }
 
@@ -338,8 +339,6 @@ function renderToday() {
     }, isMinimum ? '✓ Minimum-Viable Day' : 'Shrink to Minimum-Viable Day'),
     el('button', { class: 'edit-schedule-btn', onclick: () => startEditingSchedule() }, customDay ? '✎ Edit Schedule · custom day' : '✎ Edit Schedule'),
   ]));
-
-  if (isToday && typeof renderToolsCard === 'function') container.appendChild(renderToolsCard());
 
   if (isMinimum) {
     container.appendChild(renderMinimumList(checksForDay));
