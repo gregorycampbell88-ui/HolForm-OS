@@ -5,6 +5,6 @@ SHEET_GEO['superbattlizer-wolf'] = {"win":[-114,190,870,800],"dur":4};
 SHEET_GEO['super-tiger-guardian-blade'] = {"win":[-104,83,856,903],"dur":3.6};
 SHEET_GEO['super-wolf-daggers'] = {"win":[-106,203,860,790],"dur":4};
 SHEET_GEO['superbattlizer-bison'] = {"win":[-264,-100,1168,1065],"dur":4};
-SHEET_GEO['superbattlizer-dragon'] = {"win":[-393,-79,1431,1050],"dur":5};
+SHEET_GEO['superbattlizer-dragon'] = {"win":[-308,-79,1264,1050],"dur":5,"fit":0.675}; // a bit bigger: the edges run off the frame
 SHEET_GEO['superbattlizer-lion'] = {"win":[-109,-96,918,1061],"dur":4};
 SHEET_GEO['superbattlizer-phoenix'] = {"win":[-336,-365,1320,1245],"dur":4,"fit":0.65}; // drawn bigger on purpose: the wing tips run off the frame
