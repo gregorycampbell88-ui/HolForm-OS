@@ -2,7 +2,7 @@
 // HolForm Weekly Operating System — app logic
 // ============================================================
 
-const STORAGE_KEY = 'holform-os-state-v1';
+const STORAGE_KEY = TEST_MODE ? 'holform-os-test-v1' : 'holform-os-state-v1';
 
 const DEFAULT_STATE = {
   activeTab: 'today',   // 'today' | 'tasks' | 'dashboard'
@@ -1205,6 +1205,7 @@ function init() {
   }
   if (window.HolformSync) window.HolformSync.init(onRemoteState);
   if (window.Quest) Quest.ensure();
+  if (TEST_MODE && window.Quest) Quest.seedTest();
   migrateParking();
   rolloverDailyTasks();
   applyHashTab();

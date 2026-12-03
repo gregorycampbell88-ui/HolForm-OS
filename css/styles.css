@@ -1116,3 +1116,4 @@ a.q-btn { text-decoration: none; display: inline-block; text-align: center; }
 .edit-extra { margin-top: 18px; background: var(--charcoal); border: 1px solid var(--charcoal-2); border-radius: 10px; padding: 10px 12px; }
 .edit-extra summary { cursor: pointer; font-size: 0.86rem; font-weight: 600; }
 .edit-min-row { margin-top: 8px; align-items: center; }
+.sync-badge[data-status="test"] { border-color: var(--warm); color: var(--warm); font-weight: 700; }

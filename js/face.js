@@ -5,7 +5,7 @@
 // committed to the repo. Each device needs its own upload.
 // ============================================================
 
-const FACE_KEY = 'holform-os-face-v1';
+const FACE_KEY = TEST_MODE ? 'holform-os-face-test' : 'holform-os-face-v1';
 const FACE_GW = 14;
 const FACE_GH = 18;
 

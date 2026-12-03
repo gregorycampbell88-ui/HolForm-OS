@@ -4,6 +4,10 @@
 // call (call-if-booked), buffer. Accent: family, spirit (optional tint).
 // ============================================================
 
+// Test mode (open the app with ?test): a sandbox with everything unlocked. It has
+// its own saved data and never syncs, so your real progress is never touched.
+const TEST_MODE = new URLSearchParams(location.search).has('test');
+
 const CATEGORIES = {
   anchor:  { label: 'Locked Anchor',    style: 'solid'   },
   primary: { label: 'Primary Outcome',  style: 'solid'   },

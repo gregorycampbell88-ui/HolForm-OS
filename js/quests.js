@@ -815,7 +815,7 @@ function renderActionsCard() {
 
 // ---- motion preference (this device only; follows the phone's "reduce motion" setting by default) ----
 // bump together with CACHE in sw.js on every deploy
-const APP_BUILD = 78;
+const APP_BUILD = 79;
 const MOTION_KEY = 'holform-motion';
 function motionOff() {
   try {
@@ -1551,6 +1551,28 @@ function renderCustomizer(onboarding) {
   return wrap;
 }
 
+// ---- test mode (?test): fill the sandbox once with everything unlocked ----
+
+function qSeedTest() {
+  if (!TEST_MODE) return;
+  qEnsure();
+  const q = state.quest;
+  if (q.testSeeded) return;
+  const today = todayISO();
+  q.testSeeded = true;
+  q.xp = xpToReach(30);
+  SHOP.forEach((i) => { q.owned[i.id] = true; });
+  TITLES.forEach((t) => { q.titles.unlocked[t.id] = today; });
+  q.unlockedMinutes = MILESTONES.map((m) => m.min);
+  q.tier = MILESTONES.length - 1;
+  Object.assign(q.avatar, { chosen: true, morphed: true, useArt: true, suit: 'emerald', background: 'arena' });
+  Object.assign(q.loadout, { emblem: 'tiger', shieldOn: true, holster: false, weapon: 'short-swords', weaponHeld: true, superOn: false, superMode: 'superbattlizer', beast: null });
+  q.newTitles = [];
+  q.levelUp = null;
+  state.activeTab = 'quest';
+  saveState();
+}
+
 // ---- init ----
 
 function qInit() {
@@ -1566,6 +1588,7 @@ function qInit() {
 
 window.Quest = {
   ensure: qEnsure,
+  seedTest: qSeedTest,
   init: qInit,
   onBlockChecked: qOnBlockChecked,
   onTaskChecked: qOnTaskChecked,

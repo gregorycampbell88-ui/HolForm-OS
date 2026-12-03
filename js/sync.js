@@ -17,6 +17,10 @@ window.HolformSync = (function () {
 
   function init(onRemoteState) {
     onRemoteCb = onRemoteState;
+    if (TEST_MODE) { // never connect: nothing from the sandbox may reach your real synced data
+      renderSyncBadge('test');
+      return;
+    }
     if (!configured()) {
       renderSyncBadge('unconfigured');
       return;
@@ -80,10 +84,27 @@ window.HolformSync = (function () {
     if (status === 'unconfigured') { badge.textContent = 'Sync: not set up'; }
     else if (status === 'signed-out') { badge.textContent = 'Sync: off'; }
     else if (status === 'signed-in') { badge.textContent = 'Synced'; badge.title = email || ''; }
+    else if (status === 'test') { badge.textContent = '🧪 Test mode'; }
+  }
+
+  function openTestPanel() {
+    const overlay = openOverlay(`
+      <h2>🧪 Test mode</h2>
+      <p>Everything is unlocked here. This is separate practice data: it never syncs and doesn't change your real XP, schedule or tasks.</p>
+      <div class="sync-btn-row">
+        <button id="test-exit-btn" class="sync-primary-btn">Back to my real app</button>
+        <button id="test-reset-btn" class="sync-secondary-btn">Reset test data</button>
+      </div>
+      <button id="sync-close-btn" class="sync-skip">Keep testing</button>
+    `);
+    overlay.querySelector('#test-exit-btn').onclick = () => { location.href = location.pathname; };
+    overlay.querySelector('#test-reset-btn').onclick = () => { localStorage.removeItem(STORAGE_KEY); location.reload(); };
+    overlay.querySelector('#sync-close-btn').onclick = closeOverlay;
   }
 
   function onBadgeClick() {
     const status = document.getElementById('sync-badge').dataset.status;
+    if (status === 'test') { openTestPanel(); return; }
     if (status === 'unconfigured') {
       alert('Sync isn’t set up yet.\n\nOpen SYNC-SETUP.md in the app folder for the 5-minute setup, then paste your config into js/firebase-config.js.');
       return;
