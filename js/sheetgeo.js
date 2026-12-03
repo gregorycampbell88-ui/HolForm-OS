@@ -4,3 +4,7 @@ SHEET_GEO['superbattlizer-tiger'] = {"win":[-89,108,826,899],"dur":3.6};
 SHEET_GEO['superbattlizer-wolf'] = {"win":[-114,190,870,800],"dur":4};
 SHEET_GEO['super-tiger-guardian-blade'] = {"win":[-104,83,856,903],"dur":3.6};
 SHEET_GEO['super-wolf-daggers'] = {"win":[-106,203,860,790],"dur":4};
+SHEET_GEO['superbattlizer-bison'] = {"win":[-264,-100,1168,1065],"dur":4};
+SHEET_GEO['superbattlizer-dragon'] = {"win":[-393,-79,1431,1050],"dur":5};
+SHEET_GEO['superbattlizer-lion'] = {"win":[-109,-96,918,1061],"dur":4};
+SHEET_GEO['superbattlizer-phoenix'] = {"win":[-582,-365,1815,1245],"dur":4};
