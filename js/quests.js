@@ -815,7 +815,7 @@ function renderActionsCard() {
 
 // ---- motion preference (this device only; follows the phone's "reduce motion" setting by default) ----
 // bump together with CACHE in sw.js on every deploy
-const APP_BUILD = 81;
+const APP_BUILD = 82;
 const MOTION_KEY = 'holform-motion';
 function motionOff() {
   try {
